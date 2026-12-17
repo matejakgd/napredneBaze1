@@ -1,0 +1,40 @@
+:root {
+  --papir: #eef1f4;
+  --tinta: #14213d;
+  --zuta: #fcc419;
+  --siva: #5c677d;
+  --linija: #cfd6df;
+  --crvena: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papir); color: var(--tinta); font-family: "Archivo", system-ui, sans-serif; line-height: 1.5; }
+.stranica { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { margin: 0; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
+header p { margin: 4px 0 24px; color: var(--siva); }
+
+.poruka { background: var(--tinta); color: #fff; padding: 10px 14px; margin-bottom: 16px; cursor: pointer; border-left: 6px solid var(--zuta); }
+
+.alati { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+input, select, textarea { font: inherit; padding: 9px 11px; border: 1px solid var(--linija); background: #fff; color: var(--tinta); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--zuta); outline-offset: 1px; }
+
+main { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: start; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+
+.oglasi { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.oglas { display: grid; grid-template-columns: 130px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--linija); padding: 14px 16px; }
+@media (max-width: 600px) { .oglas { grid-template-columns: 1fr; } }
+.cena { background: var(--zuta); border: 2px solid var(--tinta); font-weight: 800; font-size: 1.2rem; text-align: center; padding: 8px 4px; }
+.oglas h3 { margin: 0; font-size: 1.15rem; }
+.oglas p { margin: 2px 0; color: var(--siva); font-size: .92rem; }
+.opis { color: var(--tinta) !important; }
+.prazno { padding: 24px; border: 1px dashed var(--siva); color: var(--siva); }
+
+.dugmad { display: flex; flex-direction: column; gap: 6px; }
+button { font: inherit; font-weight: 600; padding: 8px 14px; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); cursor: pointer; }
+button:hover { background: var(--papir); }
+button.glavno { background: var(--tinta); color: #fff; }
+button.glavno:hover { background: #22355f; }
+
+.forma { background: #fff; border: 1px solid var(--linija); padding: 18px; display: grid; gap: 10px; }
+.forma h2 { margin: 0 0 4px; font-size: 1.2rem; }
