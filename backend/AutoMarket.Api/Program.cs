@@ -7,11 +7,13 @@ builder.WebHost.UseUrls("http://localhost:5080");
 var redisConn = builder.Configuration["Redis"] ?? "localhost:6379";
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConn));
 builder.Services.AddSingleton<OglasService>();
+builder.Services.AddSingleton<PretragaService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+app.MapPretrage();
 
 app.UseSwagger();
 app.UseSwaggerUI();

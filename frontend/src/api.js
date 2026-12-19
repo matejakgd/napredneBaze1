@@ -1,4 +1,5 @@
 const BASE = "/api/oglasi";
+const PRETRAGE = "/api/pretrage";
 
 async function req(url, options) {
   const res = await fetch(url, {
@@ -13,6 +14,7 @@ async function req(url, options) {
 }
 
 export const api = {
+  // oglasi
   lista: ({ sort = "datum", order = "desc", marka = "" } = {}) =>
     req(`${BASE}?sort=${sort}&order=${order}&marka=${encodeURIComponent(marka)}`),
   detalji: (id) => req(`${BASE}/${id}`),
@@ -22,4 +24,11 @@ export const api = {
   rezervisi: (id, kupacId) =>
     req(`${BASE}/${id}/rezervacija`, { method: "POST", body: JSON.stringify({ kupacId }) }),
   otkazi: (id, kupacId) => req(`${BASE}/${id}/rezervacija/${kupacId}`, { method: "DELETE" }),
+
+  // sacuvane pretrage
+  pretrage: (kupacId) => req(`${PRETRAGE}?kupacId=${encodeURIComponent(kupacId)}`),
+  kreirajPretragu: (p) => req(PRETRAGE, { method: "POST", body: JSON.stringify(p) }),
+  izmeniPretragu: (id, p) => req(`${PRETRAGE}/${id}`, { method: "PUT", body: JSON.stringify(p) }),
+  obrisiPretragu: (id, kupacId) =>
+    req(`${PRETRAGE}/${id}?kupacId=${encodeURIComponent(kupacId)}`, { method: "DELETE" }),
 };

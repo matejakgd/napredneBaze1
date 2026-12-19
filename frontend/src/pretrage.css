@@ -1,0 +1,14 @@
+.bocno { display: grid; gap: 20px; }
+
+.pretrage { background: #fff; border: 1px solid var(--linija); padding: 18px; display: grid; gap: 12px; }
+.pretrage h2 { margin: 0; font-size: 1.2rem; }
+.pretrage h3 { margin: 4px 0 0; font-size: 1rem; }
+.pretrage ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pretrage li { display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 1px solid var(--linija); padding: 8px 10px; }
+.pretrage li div:first-child { display: grid; }
+.pretrage li span { color: var(--siva); font-size: .85rem; }
+.pretrage li.prazno { border: 1px dashed var(--siva); color: var(--siva); }
+.pretrage form { display: grid; gap: 8px; border-top: 1px solid var(--linija); padding-top: 12px; }
+.dugmad-red { display: flex; gap: 6px; flex-wrap: wrap; }
+.dugmad-red button { padding: 5px 10px; }
+.greska { margin: 0; color: var(--crvena); font-size: .9rem; }

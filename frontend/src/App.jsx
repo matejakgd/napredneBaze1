@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import Pretrage from "./Pretrage.jsx";
 
-const KUPAC_ID = "kupac1"; //hardcode, treba da povezemo bazu
+const KUPAC_ID = "kupac1"; // privremeno, dok nema prijave korisnika
 const PRAZNO = { marka: "", model: "", godiste: 2015, kilometraza: 0, cena: 0, gorivo: "Dizel", opis: "", prodavacId: "prodavac1" };
 
 export default function App() {
@@ -86,17 +87,21 @@ export default function App() {
           ))}
         </ul>
 
-        <form className="forma" onSubmit={sacuvaj}>
-          <h2>Novi oglas</h2>
-          {polje("marka")}
-          {polje("model")}
-          {polje("godiste", "number")}
-          {polje("kilometraza", "number")}
-          {polje("cena", "number")}
-          {polje("gorivo")}
-          <textarea placeholder="opis" value={forma.opis} onChange={(e) => setForma({ ...forma, opis: e.target.value })} />
-          <button className="glavno" type="submit">Objavi oglas</button>
-        </form>
+        <div className="bocno">
+          <form className="forma" onSubmit={sacuvaj}>
+            <h2>Novi oglas</h2>
+            {polje("marka")}
+            {polje("model")}
+            {polje("godiste", "number")}
+            {polje("kilometraza", "number")}
+            {polje("cena", "number")}
+            {polje("gorivo")}
+            <textarea placeholder="opis" value={forma.opis} onChange={(e) => setForma({ ...forma, opis: e.target.value })} />
+            <button className="glavno" type="submit">Objavi oglas</button>
+          </form>
+
+          <Pretrage kupacId={KUPAC_ID} />
+        </div>
       </main>
     </div>
   );
